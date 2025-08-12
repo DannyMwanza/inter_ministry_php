@@ -1,0 +1,107 @@
+{
+  "name": "inter-ministry-data-exchange",
+  "version": "1.0.0",
+  "description": "Secure Inter-Ministry Data Exchange System with JWT authentication, role-based access control, and comprehensive audit logging",
+  "main": "start.js",
+  "scripts": {
+    "start": "node start.js",
+    "dev": "nodemon start.js",
+    "setup-db": "node setup_database.js",
+    "seed": "node database_seed.js",
+    "requests": "node -e \"console.log('Data Request System is ready! Access at: http://localhost:3000/requests.html')\"",
+    "security": "npm audit && npm audit fix",
+    "security-check": "npm audit --audit-level=moderate",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "deploy:prod": "bash scripts/deploy.sh",
+    "deploy:ssl": "certbot renew --dry-run",
+    "backup": "bash scripts/backup.sh",
+    "monitor": "pm2 monit",
+    "logs": "pm2 logs",
+    "restart": "pm2 restart inter-ministry-app",
+    "stop": "pm2 stop inter-ministry-app",
+    "status": "pm2 status"
+  },
+  "keywords": [
+    "inter-ministry",
+    "data-exchange",
+    "jwt",
+    "authentication",
+    "role-based-access",
+    "express",
+    "mysql",
+    "government",
+    "security",
+    "ssl",
+    "production",
+    "deployment"
+  ],
+  "author": "Inter-Ministry Data Exchange Team",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.3",
+    "sequelize": "^6.35.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/inter-ministry-data-exchange.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/inter-ministry-data-exchange/issues"
+  },
+  "homepage": "https://github.com/your-org/inter-ministry-data-exchange#readme",
+  "os": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "private": true,
+  "preferGlobal": false,
+  "bin": {},
+  "man": [],
+  "directories": {
+    "lib": ".",
+    "bin": "./bin",
+    "man": "./man",
+    "doc": "./docs",
+    "example": "./examples",
+    "test": "./test"
+  },
+  "files": [
+    "*.js",
+    "*.json",
+    "public/**/*",
+    "routes/**/*",
+    "middleware/**/*",
+    "config/**/*",
+    "models/**/*",
+    "scripts/**/*",
+    "*.md",
+    "*.html",
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "restricted"
+  }
+}
